@@ -1,0 +1,22 @@
+{
+  "name": "context-clip",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "",
+  "main": "main/index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "electron ."
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "electron": "^38.1.0"
+  },
+  "dependencies": {
+    "@nut-tree-fork/nut-js": "^4.2.6",
+    "active-win": "^8.2.1",
+    "electron-store": "^10.1.0"
+  }
+}

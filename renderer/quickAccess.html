@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ContextClip - Quick Access</title>
+    <link rel="stylesheet" href="quickAccess.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="title">Clipboard History</div>
+            <div class="header-actions">
+                <button id="clear-history" class="action-btn" title="Xóa lịch sử">🗑️</button>
+                <button id="open-settings" class="action-btn" title="Cài đặt">⚙️</button>
+            </div>
+        </div>
+        
+        <div class="search-container">
+            <input type="text" id="search-input" placeholder="Tìm kiếm..." />
+        </div>
+
+        <div class="filter-tabs">
+            <button class="filter-tab active" data-type="all">Tất cả</button>
+            <button class="filter-tab" data-type="text">Văn bản</button>
+            <button class="filter-tab" data-type="url">URL</button>
+            <button class="filter-tab" data-type="email">Email</button>
+            <button class="filter-tab" data-type="pinned">Đã ghim</button>
+        </div>
+
+        <ul id="history-list" class="history-list">
+            <li style="padding: 20px; text-align: center; color: #666;">Lịch sử trống.</li>
+        </ul>
+
+        <div class="footer">
+            <div class="stats">
+                <span id="item-count">0 mục</span>
+                <span class="separator">•</span>
+                <span class="hotkey">Ctrl+Shift+V</span>
+            </div>
+        </div>
+    </div>
+
+    <script src="quickAccess.js"></script>
+</body>
+</html>

@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ContextClip - Settings</title>
+    <link rel="stylesheet" href="settings.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="title">
+                <h1>ContextClip Settings</h1>
+                <p>Quản lý cài đặt và cấu hình ứng dụng</p>
+            </div>
+            <button id="close-settings" class="close-btn">×</button>
+        </div>
+
+        <div class="content">
+            <div class="sidebar">
+                <nav class="nav-menu">
+                    <button class="nav-item active" data-section="general">
+                        <span class="nav-icon">⚙️</span>
+                        Tổng quan
+                    </button>
+                    <button class="nav-item" data-section="hotkeys">
+                        <span class="nav-icon">⌨️</span>
+                        Phím tắt
+                    </button>
+                    <button class="nav-item" data-section="appearance">
+                        <span class="nav-icon">🎨</span>
+                        Giao diện
+                    </button>
+                    <button class="nav-item" data-section="storage">
+                        <span class="nav-icon">💾</span>
+                        Lưu trữ
+                    </button>
+                    <button class="nav-item" data-section="about">
+                        <span class="nav-icon">ℹ️</span>
+                        Thông tin
+                    </button>
+                </nav>
+            </div>
+
+            <div class="main-content">
+                <!-- General Section -->
+                <div id="general" class="section active">
+                    <div class="section-header">
+                        <h2>Cài đặt tổng quan</h2>
+                        <p>Cấu hình cơ bản cho ứng dụng</p>
+                    </div>
+
+                    <div class="setting-group">
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <label>Tự động khởi động cùng hệ thống</label>
+                                <small>ContextClip sẽ tự động chạy khi bạn khởi động máy tính</small>
+                            </div>
+                            <div class="setting-control">
+                                <input type="checkbox" id="auto-start" class="toggle-switch">
+                            </div>
+                        </div>
+
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <label>Hiển thị thông báo khi sao chép</label>
+                                <small>Thông báo nhỏ sẽ xuất hiện khi có nội dung mới được sao chép</small>
+                            </div>
+                            <div class="setting-control">
+                                <input type="checkbox" id="show-notifications" class="toggle-switch" checked>
+                            </div>
+                        </div>
+
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <label>Tần suất kiểm tra clipboard (ms)</label>
+                                <small>Thời gian giữa các lần kiểm tra clipboard (càng nhỏ càng nhạy)</small>
+                            </div>
+                            <div class="setting-control">
+                                <input type="number" id="polling-interval" value="500" min="100" max="5000" step="100">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hotkeys Section -->
+                <div id="hotkeys" class="section">
+                    <div class="section-header">
+                        <h2>Cấu hình phím tắt</h2>
+                        <p>Tùy chỉnh các phím tắt cho ứng dụng</p>
+                    </div>
+
+                    <div class="setting-group">
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <label>Mở Quick Access</label>
+                                <small>Phím tắt để mở giao diện truy cập nhanh clipboard</small>
+                            </div>
+                            <div class="setting-control">
+                                <div class="hotkey-input" id="main-hotkey">
+                                    <span class="key">Ctrl</span>
+                                    <span class="key">Shift</span>
+                                    <span class="key">V</span>
+                                    <button class="change-btn">Thay đổi</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <label>Tự động điền thông minh</label>
+                                <small>Phím tắt để tự động điền giá trị phù hợp nhất</small>
+                            </div>
+                            <div class="setting-control">
+                                <div class="hotkey-input" id="autofill-hotkey">
+                                    <span class="key">Ctrl</span>
+                                    <span class="key">Shift</span>
+                                    <span class="key">Space</span>
+                                    <button class="change-btn">Thay đổi</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Appearance Section -->
+                <div id="appearance" class="section">
+                    <div class="section-header">
+                        <h2>Cài đặt giao diện</h2>
+                        <p>Tùy chỉnh giao diện và hiển thị</p>
+                    </div>
+
+                    <div class="setting-group">
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <label>Vị trí overlay icon</label>
+                                <small>Vị trí mặc định của icon overlay trên màn hình</small>
+                            </div>
+                            <div class="setting-control">
+                                <select id="overlay-position">
+                                    <option value="top-left">Góc trên trái</option>
+                                    <option value="top-right">Góc trên phải</option>
+                                    <option value="bottom-left">Góc dưới trái</option>
+                                    <option value="bottom-right">Góc dưới phải</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <label>Độ mờ overlay icon</label>
+                                <small>Điều chỉnh độ trong suốt của icon overlay</small>
+                            </div>
+                            <div class="setting-control">
+                                <input type="range" id="overlay-opacity" min="0.3" max="1" step="0.1" value="0.7">
+                                <span id="opacity-value">70%</span>
+                            </div>
+                        </div>
+
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <label>Chủ đề giao diện</label>
+                                <small>Chọn chủ đề màu sắc cho ứng dụng</small>
+                            </div>
+                            <div class="setting-control">
+                                <select id="theme">
+                                    <option value="light">Sáng</option>
+                                    <option value="dark">Tối</option>
+                                    <option value="auto">Tự động</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Storage Section -->
+                <div id="storage" class="section">
+                    <div class="section-header">
+                        <h2>Quản lý lưu trữ</h2>
+                        <p>Cài đặt liên quan đến lưu trữ dữ liệu clipboard</p>
+                    </div>
+
+                    <div class="setting-group">
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <label>Số lượng mục tối đa</label>
+                                <small>Giới hạn số mục trong lịch sử clipboard</small>
+                            </div>
+                            <div class="setting-control">
+                                <input type="number" id="history-limit" value="100" min="10" max="1000" step="10">
+                            </div>
+                        </div>
+
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <label>Tự động xóa mục cũ</label>
+                                <small>Tự động xóa các mục cũ hơn số ngày được chỉ định</small>
+                            </div>
+                            <div class="setting-control">
+                                <input type="number" id="auto-cleanup-days" value="30" min="1" max="365">
+                                <span>ngày</span>
+                            </div>
+                        </div>
+
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <label>Kích thước bộ nhớ đệm hiện tại</label>
+                                <small>Dung lượng hiện tại của dữ liệu đã lưu</small>
+                            </div>
+                            <div class="setting-control">
+                                <span id="cache-size">Đang tính toán...</span>
+                                <button id="clear-cache" class="danger-btn">Xóa tất cả</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- About Section -->
+                <div id="about" class="section">
+                    <div class="section-header">
+                        <h2>Thông tin ứng dụng</h2>
+                        <p>Chi tiết về ContextClip</p>
+                    </div>
+
+                    <div class="about-content">
+                        <div class="app-info">
+                            <div class="app-icon">📋</div>
+                            <h3>ContextClip</h3>
+                            <p class="version">Phiên bản 1.0.0</p>
+                            <p class="description">
+                                Trình quản lý clipboard thông minh với tính năng lưu trữ lịch sử,
+                                tìm kiếm và tự động điền dựa trên ngữ cảnh.
+                            </p>
+                        </div>
+
+                        <div class="links">
+                            <button class="link-btn" id="check-updates">Kiểm tra cập nhật</button>
+                            <button class="link-btn" id="view-changelog">Lịch sử thay đổi</button>
+                            <button class="link-btn" id="report-issue">Báo lỗi</button>
+                        </div>
+
+                        <div class="credits">
+                            <p>Được phát triển bằng Electron và JavaScript</p>
+                            <p>&copy; 2024 ContextClip. Tất cả quyền được bảo lưu.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="settings.js"></script>
+</body>
+</html>

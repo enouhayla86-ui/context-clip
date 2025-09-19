@@ -1,0 +1,142 @@
+body {
+    font-family: 'Segoe UI', sans-serif;
+    margin: 0;
+    background-color: #fff;
+    color: #333;
+    overflow: hidden;
+    border: 1px solid #ccc;
+}
+
+.header {
+    padding: 10px;
+    background-color: #f1f1f1;
+    border-bottom: 1px solid #ccc;
+    font-weight: bold;
+    position: sticky;
+    top: 0;
+}
+
+#history-list {
+    list-style-type: none;
+    padding: 0;
+    margin: 0;
+    height: calc(100vh - 40px);
+    overflow-y: auto;
+}
+
+.clip-item {
+    padding: 10px;
+    border-bottom: 1px solid #eee;
+    cursor: pointer;
+    position: relative;
+}
+
+/* Định dạng cho mục được chọn (bằng bàn phím hoặc hover) */
+.clip-item:hover, .clip-item.selected {
+    background-color: #e6f2ff;
+}
+
+.content-preview {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.metadata {
+    font-size: 10px;
+    color: #888;
+    margin-top: 5px;
+}
+
+/* Badge hiển thị loại nội dung */
+.type-badge {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background-color: #007acc;
+    color: white;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 10px;
+    font-weight: bold;
+}
+
+/* Biểu tượng pin */
+.pin-icon {
+    position: absolute;
+    top: 10px;
+    right: 60px;
+    font-size: 12px;
+}
+
+/* Thông tin màu sắc */
+.color-info {
+    display: flex;
+    align-items: center;
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px solid #eee;
+}
+
+.color-preview {
+    width: 30px;
+    height: 30px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    margin-right: 10px;
+}
+
+.color-values {
+    font-size: 12px;
+}
+
+.color-value {
+    margin-bottom: 2px;
+}
+
+/* Thông tin URL và mã */
+.url-info, .code-info {
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px solid #eee;
+}
+
+.action-button {
+    background-color: #007acc;
+    color: white;
+    border: none;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.action-button:hover {
+    background-color: #005a9e;
+}
+
+/* Menu ngữ cảnh */
+.context-menu {
+    position: absolute;
+    background-color: white;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+    z-index: 1000;
+    min-width: 120px;
+}
+
+.context-menu-item {
+    display: block;
+    width: 100%;
+    padding: 8px 12px;
+    border: none;
+    background: none;
+    text-align: left;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.context-menu-item:hover {
+    background-color: #f0f0f0;
+}
