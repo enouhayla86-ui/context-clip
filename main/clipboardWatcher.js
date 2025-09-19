@@ -2,6 +2,7 @@ import { clipboard } from 'electron';
 import activeWin from 'active-win';
 import Store from 'electron-store';
 import { classifyContent } from './contentClassifier.js';
+import { autoFillValue } from './autoFill.js';
 
 const store = new Store({ name: 'clipboardHistory' });
 const HISTORY_LIMIT = 100;
@@ -131,12 +132,12 @@ function startMonitoring(updateCallback) {
     setInterval(() => checkForChanges(updateCallback), POLLING_INTERVAL);
 }
 
-function pasteItem(itemId) {
+async function pasteItem(itemId) {
     const history = getHistory();
     const item = history.find(i => i.id === itemId);
     if (item && item.type === 'text') {
-        // Đặt nội dung trở lại clipboard hệ thống
-        clipboard.writeText(item.content);
+        // Đặt nội dung trở lại clipboard hệ thống và tự động dán
+        await autoFillValue(item.content);
     }
 }
 

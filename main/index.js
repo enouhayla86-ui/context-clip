@@ -279,12 +279,15 @@ app.whenReady().then(() => {
 });
 
 // Xử lý yêu cầu dán từ Renderer
-ipcMain.on('request-paste', (event, itemId) => {
-    pasteItem(itemId);
+ipcMain.on('request-paste', async (event, itemId) => {
+    // Ẩn cửa sổ ngay lập tức để người dùng thấy họ đang tương tác với cửa sổ nào
     if (quickAccessWindow && quickAccessWindow.isVisible()) {
-        quickAccessWindow.hide(); // Ẩn cửa sổ sau khi chọn
+        quickAccessWindow.hide();
         overlayWindow.show();
     }
+
+    // Đợi quá trình dán hoàn tất
+    await pasteItem(itemId);
 });
 
 // Xử lý yêu cầu hiển thị/ẩn cửa sổ chính từ overlay
